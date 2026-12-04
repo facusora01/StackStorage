@@ -1,18 +1,23 @@
 package com.facusora.stackstorage.quickstack;
 
 import com.facusora.stackstorage.Config;
+import com.facusora.stackstorage.StackStorage;
 import com.facusora.stackstorage.network.QuickStackAnimationPacket;
 import com.facusora.stackstorage.platform.Services;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BarrelBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -34,6 +39,14 @@ public class QuickStackHandler
 
     /** Extra blocks past the search radius, so onlookers standing back still see the items. */
     private static final int VIEW_MARGIN = 32;
+
+    /**
+     * Extra blocks quick stack treats as storage, for modded chests that don't extend the
+     * vanilla classes (Iron Chests and anything in #c:chests). Datapacks can add more.
+     * Only blocks whose block entity is a plain {@link Container} work.
+     */
+    public static final TagKey<Block> QUICK_STACK_TARGETS = TagKey.create(Registries.BLOCK,
+            new ResourceLocation(StackStorage.MODID, "quick_stack_targets"));
 
 
     /**
@@ -183,6 +196,10 @@ public class QuickStackHandler
                     {
                         if (blockEntity instanceof Container c)
                             container = c;
+                    }
+                    else if (state.is(QUICK_STACK_TARGETS) && blockEntity instanceof Container c)
+                    {
+                        container = c;
                     }
 
                     if (container != null)
