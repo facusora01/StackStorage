@@ -1,5 +1,22 @@
 # Bitácora
 
+## 2026-12-04 (noche) — Gametests y port a todas las versiones
+
+Qué se hizo:
+- Gametests de quick stack en 26.2 (`QuickStackGameTests`): cofre vanilla recibe,
+  cofre de Iron Chests recibe (si el mod está en el run), y una tolva (Container fuera
+  del tag) se ignora. Los 16 gametests pasan. Se confirmaron los 14 IDs de Iron Chests
+  en su jar 26.2 (16.8.3).
+- El jugador simulado del gametest no tiene el canal del mod, así que el paquete de
+  animación falla después de mover los ítems; el test lo tolera. En juego real no
+  pasa porque el canal es obligatorio.
+- Versión 1.2.0. Port del tag, el icono y `Docs/` a las 10 ramas restantes; el tag
+  también incluye `#forge:chests` para Forge 1.20.x (y usa `tags/blocks/` ahí).
+
+No probado: Iron Chests instalado de verdad (correr su jar quedó a la espera del OK
+de Facu). Las ramas viejas no tienen gametests de quick stack.
+
+
 ## 2026-12-04 (tarde) — Icono nuevo
 
 Qué se hizo:

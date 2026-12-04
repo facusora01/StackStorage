@@ -16,11 +16,15 @@
 
 ## In progress
 
-- Modded chest support: test in game with Iron Chests on 26.2, then port the tag and
-  the check to the other version branches. On 1.21 and older the tag folder is
-  `tags/blocks/` and the common tag is `forge:chests` on Forge 1.20.x.
+- Release 1.2.0 (modded chests + new icon) on every version branch: one
+  `feat/modded-chests-<version>` branch and PR per version. Upload to Modrinth once
+  the moderation review is resolved.
+- Run the `iron_chest_receives_items` gametest with the Iron Chests jar in the dev
+  run. Without it the test passes without checking anything.
 
 ## Pending
+
+- Medium: gametests for quick stack exist only on 26.2; older branches have none.
 
 - High: port the new icon and the metadata fixes to the other version branches.
 
