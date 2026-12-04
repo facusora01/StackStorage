@@ -14,15 +14,19 @@
 - NeoForge metadata: `iconFile` instead of the deprecated `logoFile`, and
   `min_format`/`max_format` in `pack.mcmeta`.
 
+- Release 1.2.0 published on Modrinth (21 versions) and CurseForge (21 files,
+  project 1711862) on 2026-12-04.
+
 ## In progress
 
-- Release 1.2.0 (modded chests + new icon) on every version branch: one
-  `feat/modded-chests-<version>` branch and PR per version. Upload to Modrinth once
-  the moderation review is resolved.
+- Merge the 1.2.0 PRs (#1 to #11), one per version branch. Merging is Facu's call.
 - Run the `iron_chest_receives_items` gametest with the Iron Chests jar in the dev
   run. Without it the test passes without checking anything.
 
 ## Pending
+
+- Low: `CF_PROJECT_ID` in Facu's environment points to Mob Level (1697677), not
+  StackStorage (1711862). Use the right ID when uploading to CurseForge.
 
 - Medium: gametests for quick stack exist only on 26.2; older branches have none.
 

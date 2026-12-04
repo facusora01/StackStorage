@@ -1,5 +1,18 @@
 # Bitácora
 
+## 2026-12-04 (cierre) — Release 1.2.0
+
+- 21 jars compilados (Forge y NeoForge, 1.20.1 a 26.2); cada uno lleva el tag y el
+  icono nuevo. Las ramas 1.20.x a 1.21.5 necesitan Java 21 para Gradle (con Java 25
+  fallan), y 1.20.1 guarda el icono en `forge/`, no en `common/`.
+- PRs #2 a #11 (una por versión) además del #1 en 26.2. Sin mergear.
+- Subido a Modrinth como versión 1.2.0, con el mismo nombre, versiones de juego y
+  loaders que 1.1.0, y a CurseForge (proyecto 1711862) con el mismo changelog.
+- Se borró `art/sort_preview.png` (vista previa generada). La galería de Modrinth
+  quedó igual: son capturas reales que siguen vigentes.
+- Proyecto de Modrinth de nuevo en revisión tras responder las notas 6.2a y 6.2b.
+
+
 ## 2026-12-04 (noche) — Gametests y port a todas las versiones
 
 Qué se hizo:
