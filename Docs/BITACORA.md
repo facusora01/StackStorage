@@ -1,5 +1,25 @@
 # Bitácora
 
+## 2026-12-04 (tarde) — Icono nuevo
+
+Qué se hizo:
+- Facu armó en el juego una escena con 4 cofres e ítems girando alrededor
+  (datapack temporal con `item_display`, no forma parte del mod), la grabó y de ahí
+  salió el icono: `art/icon_modrinth.gif` (160×160, 4,5 s = una vuelta, 218 KB,
+  bajo el límite de 256 KiB de Modrinth) y `art/icon_static_512.png`, copiado a
+  `common/src/main/resources/icon.png`. Se borró `icon - Copy.png`.
+- NeoForge: `logoFile` pasó a `iconFile` (avisaba al cargar) y `pack.mcmeta` declara
+  `min_format`/`max_format` (el formato viejo daba error y caía en fallback).
+
+Decisión de Facu: icono hecho con una captura propia del juego, no con una imagen
+generada.
+
+Probado: el juego carga sin el aviso de `logoFile` tras el cambio (pendiente de
+confirmar en el próximo arranque). Quick stack con Iron Chests sigue sin probar.
+
+Por dónde seguir: responder la nota 6.2b de Modrinth, probar Iron Chests, portar.
+
+
 ## 2026-12-04 — Iron Chests y moderación de Modrinth
 
 Qué se hizo:
