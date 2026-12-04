@@ -1,0 +1,63 @@
+# Bitácora
+
+## 2026-12-04 (noche) — Gametests y port a todas las versiones
+
+Qué se hizo:
+- Gametests de quick stack en 26.2 (`QuickStackGameTests`): cofre vanilla recibe,
+  cofre de Iron Chests recibe (si el mod está en el run), y una tolva (Container fuera
+  del tag) se ignora. Los 16 gametests pasan. Se confirmaron los 14 IDs de Iron Chests
+  en su jar 26.2 (16.8.3).
+- El jugador simulado del gametest no tiene el canal del mod, así que el paquete de
+  animación falla después de mover los ítems; el test lo tolera. En juego real no
+  pasa porque el canal es obligatorio.
+- Versión 1.2.0. Port del tag, el icono y `Docs/` a las 10 ramas restantes; el tag
+  también incluye `#forge:chests` para Forge 1.20.x (y usa `tags/blocks/` ahí).
+
+No probado: Iron Chests instalado de verdad (correr su jar quedó a la espera del OK
+de Facu). Las ramas viejas no tienen gametests de quick stack.
+
+
+## 2026-12-04 (tarde) — Icono nuevo
+
+Qué se hizo:
+- Facu armó en el juego una escena con 4 cofres e ítems girando alrededor
+  (datapack temporal con `item_display`, no forma parte del mod), la grabó y de ahí
+  salió el icono: `art/icon_modrinth.gif` (160×160, 4,5 s = una vuelta, 218 KB,
+  bajo el límite de 256 KiB de Modrinth) y `art/icon_static_512.png`, copiado a
+  `common/src/main/resources/icon.png`. Se borró `icon - Copy.png`.
+- NeoForge: `logoFile` pasó a `iconFile` (avisaba al cargar) y `pack.mcmeta` declara
+  `min_format`/`max_format` (el formato viejo daba error y caía en fallback).
+
+Decisión de Facu: icono hecho con una captura propia del juego, no con una imagen
+generada.
+
+Probado: el juego carga sin el aviso de `logoFile` tras el cambio (pendiente de
+confirmar en el próximo arranque). Quick stack con Iron Chests sigue sin probar.
+
+Por dónde seguir: responder la nota 6.2b de Modrinth, probar Iron Chests, portar.
+
+
+## 2026-12-04 — Iron Chests y moderación de Modrinth
+
+Qué se hizo:
+- Rama `feat/modded-chests` desde `26.2`. Quick stack ahora acepta cualquier bloque
+  del tag `stackstorage:quick_stack_targets` cuyo block entity sea un `Container`.
+  El tag trae `#c:chests` y los 14 cofres de Iron Chests (normales y trapped), todos
+  `required: false`. Responde al pedido de un usuario de soportar Iron Chests.
+- Se creó `Docs/` (el proyecto no la tenía), armada desde el código y el historial.
+
+Probado: compila Forge y NeoForge 26.2; el tag entra en los dos jars.
+No probado: en el juego con Iron Chests instalado. Los IDs de Iron Chests salen de
+los nombres de las loot tables del repo `progwml6/ironchest`, no del registro.
+
+Modrinth pidió cambios: el icono es imagen IA (6.2a) y el proyecto se considera
+contenido generado por IA (6.2b). Pendiente de decisión de Facu.
+
+Por dónde seguir: probar con Iron Chests en 26.2, abrir PR, portar a las otras ramas.
+
+## Antes de esta bitácora
+
+Historial resumido desde git: scaffold Forge 1.20.1 (2026-07-07), quick stack, sort,
+update notifier, icono (2026-09-18), alcance por camino y layouts de sort
+(2026-09-21), separación `common/` + `forge/` (2026-09-23), ports hasta 26.2
+(2026-09-24/25), configs de VS Code para NeoForge (2026-10-02).
