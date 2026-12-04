@@ -1,0 +1,26 @@
+# Bitácora
+
+## 2026-12-04 — Iron Chests y moderación de Modrinth
+
+Qué se hizo:
+- Rama `feat/modded-chests` desde `26.2`. Quick stack ahora acepta cualquier bloque
+  del tag `stackstorage:quick_stack_targets` cuyo block entity sea un `Container`.
+  El tag trae `#c:chests` y los 14 cofres de Iron Chests (normales y trapped), todos
+  `required: false`. Responde al pedido de un usuario de soportar Iron Chests.
+- Se creó `Docs/` (el proyecto no la tenía), armada desde el código y el historial.
+
+Probado: compila Forge y NeoForge 26.2; el tag entra en los dos jars.
+No probado: en el juego con Iron Chests instalado. Los IDs de Iron Chests salen de
+los nombres de las loot tables del repo `progwml6/ironchest`, no del registro.
+
+Modrinth pidió cambios: el icono es imagen IA (6.2a) y el proyecto se considera
+contenido generado por IA (6.2b). Pendiente de decisión de Facu.
+
+Por dónde seguir: probar con Iron Chests en 26.2, abrir PR, portar a las otras ramas.
+
+## Antes de esta bitácora
+
+Historial resumido desde git: scaffold Forge 1.20.1 (2026-07-07), quick stack, sort,
+update notifier, icono (2026-09-18), alcance por camino y layouts de sort
+(2026-09-21), separación `common/` + `forge/` (2026-09-23), ports hasta 26.2
+(2026-09-24/25), configs de VS Code para NeoForge (2026-10-02).
