@@ -1,5 +1,17 @@
 # Bitácora
 
+## 2026-12-05 — Icono de CurseForge
+
+- CurseForge acepta el GIF como logo (lo guarda en 400×400, animado), pero solo lo
+  anima en la página del mod. En la búsqueda usa una miniatura de un solo cuadro: el
+  primero del GIF.
+- `art/icon_modrinth.gif` se rotó para que empiece en el cuadro 53, donde los cuatro
+  cofres y los ítems se leen mejor a 64 px. Misma animación, 239 KB (bajo 256 KiB).
+- Subido a CurseForge como logo. Antes se probó un PNG recortado de
+  `icon_static_512.png`; quedó reemplazado por el GIF.
+- La página pública tardaba en mostrar el logo nuevo: CurseForge parece aplicar el
+  cambio con demora. Falta confirmar que aparezca.
+
 ## 2026-12-04 (cierre) — Release 1.2.0
 
 - 21 jars compilados (Forge y NeoForge, 1.20.1 a 26.2); cada uno lleva el tag y el

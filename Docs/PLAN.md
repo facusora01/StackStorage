@@ -16,6 +16,8 @@
 
 - Release 1.2.0 published on Modrinth (21 versions) and CurseForge (21 files,
   project 1711862) on 2026-12-04.
+- CurseForge logo set to the animated GIF, reordered so its first frame (the one
+  CurseForge shows in search results) is the most legible.
 
 ## In progress
 
@@ -24,6 +26,9 @@
   run. Without it the test passes without checking anything.
 
 ## Pending
+
+- Low: confirm the new CurseForge logo shows on the public page (it lagged on
+  2026-12-05). Modrinth still has the GIF's old frame order; re-upload only if wanted.
 
 - Low: `CF_PROJECT_ID` in Facu's environment points to Mob Level (1697677), not
   StackStorage (1711862). Use the right ID when uploading to CurseForge.
